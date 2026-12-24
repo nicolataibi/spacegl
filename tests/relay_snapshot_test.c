@@ -252,6 +252,7 @@ static void *blocked_writer(void *arg) {
     BlockedWriter *w = arg;
     size_t len = 8u << 20;   /* far more than the socket buffers hold */
     char *buf = calloc(1, len);
+    TEST_CHECK(buf != NULL);
     pthread_mutex_lock(&players[w->slot].socket_mutex);
     w->result = write_all(w->fd, buf, len);   /* blocking socket: blocks in send() */
     pthread_mutex_unlock(&players[w->slot].socket_mutex);
@@ -267,6 +268,7 @@ int main(void) {
     /* ---- 1. encrypt_payload with embedded NULs ---- */
     {
         PacketMessage *m = calloc(1, sizeof(PacketMessage));
+        TEST_CHECK(m != NULL);
         uint8_t key[32]; RAND_bytes(key, 32);
         m->crypto_algo = CRYPTO_AES;
         m->is_encrypted = 1;
@@ -290,7 +292,9 @@ int main(void) {
     set_player(2, "carol", sc[0], CRYPTO_AES,  0x30);   /* encrypted recipient */
     {
         PacketMessage *in = calloc(1, sizeof(PacketMessage));
+        TEST_CHECK(in != NULL);
         PacketMessage *rx = calloc(1, sizeof(PacketMessage));
+        TEST_CHECK(rx != NULL);
         in->type = PKT_MESSAGE;
         strcpy(in->from, "alice");
         in->scope = 0;
@@ -323,6 +327,7 @@ int main(void) {
     /* ---- 3. send_server_msg (LEGACY): captured key and fd ---- */
     {
         PacketMessage *rx = calloc(1, sizeof(PacketMessage));
+        TEST_CHECK(rx != NULL);
         send_server_msg(2, "COMPUTER", "Route check.");
         TEST_CHECK(read_msg(sc[1], rx) == 0);
         TEST_CHECK(rx->is_encrypted == 1 && rx->crypto_algo == CRYPTO_AES);
@@ -394,10 +399,14 @@ int main(void) {
         }
         enum { LEN = 16384 };
         char *text = malloc(LEN);
+        TEST_CHECK(text != NULL);
         for (int j = 0; j < LEN; j++) text[j] = (char)((j * 7 + 3) & 0xff);   /* NULs included */
         PacketMessage *in = calloc(1, sizeof(PacketMessage));
+        TEST_CHECK(in != NULL);
         PacketMessage *rx = calloc(N, sizeof(PacketMessage));
+        TEST_CHECK(rx != NULL);
         uint8_t *out = malloc(65536);
+        TEST_CHECK(out != NULL);
 
         for (int round = 0; round < 2; round++) {
             memset(in, 0, sizeof(PacketMessage));

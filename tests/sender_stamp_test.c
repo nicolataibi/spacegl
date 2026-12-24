@@ -197,6 +197,7 @@ static void seat(int i, const char *name, int faction, int fd) {
 static void send_msg_signed(Pair *p, const char *from, int faction, int scope, const char *text,
                             const uint8_t *sig_key) {
     PacketMessage *m = calloc(1, sizeof(PacketMessage));
+    TEST_CHECK(m != NULL);
     m->type = PKT_MESSAGE;
     if (sig_key) {
         m->has_signature = 1;
@@ -253,6 +254,7 @@ int main(void) {
     seat(1, "bob",     2, bob.sv[1]);
     seat(2, "eve",     1, eve.sv[1]);
     PacketMessage *rx = calloc(1, sizeof(PacketMessage));
+    TEST_CHECK(rx != NULL);
 
     /* 1. forged as another captain */
     send_msg(&mal, "bob", 1, 0, "hello from bob?");

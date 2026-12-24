@@ -1,3 +1,12 @@
+* Thu Dec 24 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.12.24.03
+  - Fix, CI CppCheck: cppcheck 2.19 (ubuntu-26.04) reports the unchecked
+  allocations of tests/relay_snapshot_test.c and tests/sender_stamp_test.c,
+  one of them as an error (pointer addition with NULL), and through them a
+  possible NULL dereference in broadcast_message() (src/server/net.c).
+  Each allocation is now checked with TEST_CHECK. Tests only: no change to
+  the server or the clients.
+  - Packaging, spacegl.spec: version bumped to 2026.12.24.03.
+
 * Thu Dec 24 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.12.24.02
   - Fix, CI tests: ubuntu-latest is now ubuntu-26.04, where coreutils is one
   multi-call binary, so the copy of sleep named spacegl_server used by
