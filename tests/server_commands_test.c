@@ -747,6 +747,24 @@ static void test_nav_safe_course(void) {
     (void)ended;
 }
 
+/* nav with a distance far beyond the galaxy: the course ends at the wall and
+ * planning it costs what a galaxy-wide course costs (nightly fuzz timeout). */
+static void test_nav_huge_distance(void) {
+    static const char *far[] = { "nav 90 0 1000", "nav 90 0 1000000", "nav 90 0 100000000", "nav 45 10 1e300" };
+    for (size_t k = 0; k < sizeof(far) / sizeof(far[0]); k++) {
+        refuel();
+        players[CAP].state.inventory[1] = 100;
+        struct timespec a, b;
+        clock_gettime(CLOCK_MONOTONIC, &a);
+        run(far[k]);
+        clock_gettime(CLOCK_MONOTONIC, &b);
+        double s = (double)(b.tv_sec - a.tv_sec) + (double)(b.tv_nsec - a.tv_nsec) * 1e-9;
+        printf("  %-20s %.3f s\n", far[k], s);
+        CHECK(s < 1.0, "%s: planned in %.3f s", far[k], s);
+    }
+    run("imp 0");
+}
+
 int main(void) {
     char tmpl[] = "/tmp/spacegl_cmdtest.XXXXXX";
     char *dir = mkdtemp(tmpl);
@@ -764,6 +782,7 @@ int main(void) {
     test_combat();
     test_orbit();
     test_nav_safe_course();
+    test_nav_huge_distance();
 
     /* the permanent profile deletion, last */
     refuel();

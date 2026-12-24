@@ -1,3 +1,16 @@
+* Thu Dec 24 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.12.24.01
+  - Fix, server, nightly fuzzing timeout: `nav <heading> <mark> <distance>`
+  has no limit on the distance, and nav_ap_plan_ex() gathered the obstacles
+  along the whole line to the goal, also far outside the galaxy, one sample
+  every half quadrant. "nav 90 0 100000000" held the command for about 33 s
+  (Debug, ASan/UBSan), so any logged-in client could stall the server; a
+  distance near 1e307 also converted infinity to int. The line is now
+  clamped to the galaxy box before the obstacles are gathered, as the route
+  planner already did with the goal.
+  - Tests: server_commands times nav with distances of 1e3, 1e6, 1e8 and
+  1e300 quadrants (each under 1 s).
+  - Packaging, spacegl.spec: version bumped to 2026.12.24.01.
+
 * Sun Nov 08 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.11.08.04
   - Packaging, spacegl.spec: the comment of %check said "the 55 test
   binaries"; the suite has 57 tests (test programs and shell scripts, see

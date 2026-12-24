@@ -227,8 +227,15 @@ static inline int nav_ap_plan_ex(int i, const double start[3], const double goal
     NavRouteCfg cfg;
     nav_ap_cfg(i, &cfg);
     NavObsBuf b = { NULL, 0, 0 };
-    const double line[2][3] = { { start[0], start[1], start[2] }, { goal[0], goal[1], goal[2] } };
-    nav_ap_gather(line, 2, NAV_AP_MARGIN, OBS_MASK_AVOID, &players[i], &b, 0);
+    /* The obstacles are gathered along the line clamped to the box, as
+     * nav_route_plan clamps the goal: the distance typed after `nav` has no
+     * limit, and nav_ap_gather() samples every half quadrant of the line. */
+    double line[2][3];
+    for (int a = 0; a < 3; a++) {
+        line[0][a] = start[a];
+        line[1][a] = fmin(fmax(goal[a], cfg.lo[a]), cfg.hi[a]);
+    }
+    nav_ap_gather((const double(*)[3])line, 2, NAV_AP_MARGIN, OBS_MASK_AVOID, &players[i], &b, 0);
     int rc = -1;
     for (int pass = 0; pass < NAV_AP_PASSES; pass++) {
         rc = nav_route_plan(start, goal, b.v, b.n, &cfg, r);
