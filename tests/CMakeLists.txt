@@ -32,7 +32,7 @@
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     # ==================== STANDALONE MODE ====================
     cmake_minimum_required(VERSION 3.16)
-    project(SpaceGLTests VERSION 2026.09.18 LANGUAGES C)
+    project(SpaceGLTests LANGUAGES C)
 
     set(CMAKE_C_STANDARD 23)
     set(CMAKE_C_STANDARD_REQUIRED ON)

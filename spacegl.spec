@@ -3,7 +3,7 @@
 %global _docdir_fmt %{name}
 
 Name:           spacegl
-Version:        2026.12.24.03
+Version:        2026.12.24.05
 Release:        %autorelease
 Summary:        Space exploration and combat game engine (client/server)
 
@@ -139,7 +139,7 @@ and additional assets explaining the SpaceGL engine and game play.
 
 %files doc
 %license LICENSE
-%doc README.md HOWTO.txt PROTOCOL.md
+%doc README.md HOWTO.txt PROTOCOL.md release-notes.md
 %doc readme_assets/
 
 

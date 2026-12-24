@@ -1,3 +1,19 @@
+* Thu Dec 24 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.12.24.05
+  - Documentation: release-notes.md, the notes of the first official
+  release (highlights, requirements, build, quick start, security notes,
+  license), listed in the documentation table of README.md and installed by
+  the doc subpackage.
+  - Packaging, spacegl.spec: version bumped to 2026.12.24.05.
+
+* Thu Dec 24 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.12.24.04
+  - Fix, stale version numbers: --version of the server, the deck, the HUD
+  and the three viewers printed old, hand-written versions, and the man
+  pages were installed with a literal "@VERSION@". The version is now read
+  from the Version: tag of spacegl.spec by CMakeLists.txt, passed to the
+  programs as SPACEGL_VERSION and written into the man pages at configure
+  time. spacegl_telemetry.1 no longer has a version of its own.
+  - Packaging, spacegl.spec: version bumped to 2026.12.24.04.
+
 * Thu Dec 24 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.12.24.03
   - Fix, CI CppCheck: cppcheck 2.19 (ubuntu-26.04) reports the unchecked
   allocations of tests/relay_snapshot_test.c and tests/sender_stamp_test.c,

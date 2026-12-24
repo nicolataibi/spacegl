@@ -269,7 +269,7 @@ int main(int argc, char *argv[]) {
             return 0;
         }
         if (strcmp(argv[1], "--version") == 0) {
-            printf("spacegl_viewer 2026.10.24.14\n");
+            printf("spacegl_viewer " SPACEGL_VERSION "\n");
             return 0;
         }
     }

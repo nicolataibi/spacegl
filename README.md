@@ -388,6 +388,7 @@ See `SECURITY.md` for the vulnerability-reporting policy, the threat model, and 
 | `ACCESSIBILITY.md` | Accessibility statement |
 | `LORE.md` | Gameplay reference, command manual, universe encyclopedia, historical lore, and release notes |
 | `SECURITY.md` | Vulnerability-reporting policy, security threat model, and audit registry |
+| `release-notes.md` | Notes of the latest official release |
 | `CHANGELOG` | Versioned change history (RPM-style, `YYYY.MM.DD.NN`) |
 | `man/man1/` | Manual pages for the product binaries |
 

@@ -817,7 +817,7 @@ int main(int argc, char *argv[]) {
             }
         }
         if (strcmp(argv[i], "--version") == 0) {
-            printf("Space GL Server v2026.09.13.03\n");
+            printf("Space GL Server v" SPACEGL_VERSION "\n");
             printf("Copyright (C) 2026 Nicola Taibi\n");
             printf("License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\n");
             return 0;

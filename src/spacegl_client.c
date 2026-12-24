@@ -1773,7 +1773,7 @@ int main(int argc, char *argv[]) {
 
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--version") == 0) {
-            printf("Space GL Client v2026.04.02.01\n");
+            printf("Space GL Client v" SPACEGL_VERSION "\n");
             printf("Copyright (C) 2026 Nicola Taibi\n");
             printf("License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\n");
             return 0;

@@ -331,7 +331,7 @@ int main(int argc, char** argv) {
             return 0;
         }
         if (strcmp(argv[1], "--version") == 0) {
-            printf("spacegl_hud 2026.04.12\n");
+            printf("spacegl_hud " SPACEGL_VERSION "\n");
             return 0;
         }
     }

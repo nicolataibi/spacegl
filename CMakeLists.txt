@@ -1,5 +1,13 @@
 cmake_minimum_required(VERSION 3.10)
-project(SpaceGL VERSION 2026.09.13 LANGUAGES C)
+
+# The release version is written in one place, the Version: tag of
+# spacegl.spec (2026.12.24.04): --version of the programs and the man pages
+# take it from here. They use the text of the tag, not PROJECT_VERSION,
+# which drops the leading zeros (.04 becomes .4).
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/spacegl.spec" SPACEGL_SPEC_VERSION REGEX "^Version:")
+string(REGEX REPLACE "^Version:[ \t]*" "" SPACEGL_SPEC_VERSION "${SPACEGL_SPEC_VERSION}")
+project(SpaceGL VERSION ${SPACEGL_SPEC_VERSION} LANGUAGES C)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/spacegl.spec")
 
 # --- Standard C e Opzioni di Compilazione ---
 set(CMAKE_C_STANDARD 23)
@@ -22,6 +30,7 @@ set(OpenGL_GL_PREFERENCE GLVND)
 
 # Definizioni globali
 add_definitions(-D_XOPEN_SOURCE=700)
+add_definitions(-DSPACEGL_VERSION="${SPACEGL_SPEC_VERSION}")
 
 # Flag di sicurezza e avvisi (Fedora Compliance)
 if(MSVC)
@@ -360,16 +369,20 @@ endif()
 install(FILES ${SHADER_SPV_FILES}
         DESTINATION ${CMAKE_INSTALL_DATADIR}/spacegl/shaders)
 
-install(FILES
-    man/man1/spacegl_server.1
-    man/man1/spacegl_client.1
-    man/man1/spacegl_3dview.1
-    man/man1/spacegl_viewer.1
-    man/man1/spacegl_vulkan.1
-    man/man1/spacegl_hud.1
-    man/man1/spacegl_diag.1
-    man/man1/spacegl_telemetry.1
-    man/man1/spacegl-server.1
-    man/man1/spacegl-client.1
-    man/man1/spacegl-diag.1
-    DESTINATION ${CMAKE_INSTALL_MANDIR}/man1)
+# The man pages carry @VERSION@ in their header: filled in here.
+set(VERSION "${SPACEGL_SPEC_VERSION}")
+foreach(page
+        spacegl_server.1
+        spacegl_client.1
+        spacegl_3dview.1
+        spacegl_viewer.1
+        spacegl_vulkan.1
+        spacegl_hud.1
+        spacegl_diag.1
+        spacegl_telemetry.1
+        spacegl-server.1
+        spacegl-client.1
+        spacegl-diag.1)
+    configure_file(man/man1/${page} ${CMAKE_BINARY_DIR}/man/man1/${page} @ONLY)
+    install(FILES ${CMAKE_BINARY_DIR}/man/man1/${page} DESTINATION ${CMAKE_INSTALL_MANDIR}/man1)
+endforeach()
