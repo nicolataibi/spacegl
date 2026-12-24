@@ -1,3 +1,15 @@
+* Thu Dec 24 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.12.24.02
+  - Fix, CI tests: ubuntu-latest is now ubuntu-26.04, where coreutils is one
+  multi-call binary, so the copy of sleep named spacegl_server used by
+  tests/launcher_test.sh stopped at once ("unknown program") and the three
+  spacegl-diag checks failed. The fake server is now a small bash script.
+  - Fix, build warning with OpenSSL 4: X509_get_subject_name() returns a
+  const pointer. src/sg_tls.c builds the certificate name in an X509_NAME
+  of its own and sets it as subject and issuer.
+  - Fix, CI format: the cast in nav_ap_plan_ex() formatted as clang-format
+  asks. No behaviour change.
+  - Packaging, spacegl.spec: version bumped to 2026.12.24.02.
+
 * Thu Dec 24 2026 Nicola Taibi <nicola.taibi.1967@gmail.com> - 2026.12.24.01
   - Fix, server, nightly fuzzing timeout: `nav <heading> <mark> <distance>`
   has no limit on the distance, and nav_ap_plan_ex() gathered the obstacles

@@ -235,7 +235,7 @@ static inline int nav_ap_plan_ex(int i, const double start[3], const double goal
         line[0][a] = start[a];
         line[1][a] = fmin(fmax(goal[a], cfg.lo[a]), cfg.hi[a]);
     }
-    nav_ap_gather((const double(*)[3])line, 2, NAV_AP_MARGIN, OBS_MASK_AVOID, &players[i], &b, 0);
+    nav_ap_gather((const double (*)[3])line, 2, NAV_AP_MARGIN, OBS_MASK_AVOID, &players[i], &b, 0);
     int rc = -1;
     for (int pass = 0; pass < NAV_AP_PASSES; pass++) {
         rc = nav_route_plan(start, goal, b.v, b.n, &cfg, r);

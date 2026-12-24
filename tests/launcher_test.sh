@@ -162,14 +162,21 @@ done
 if (( real_server )); then
     echo "  (a real spacegl_server is running: automatic detection cases skipped)"
 else
-    cp "$(command -v sleep)" "$T/spacegl_server"
-    "$T/spacegl_server" 30 & FAKE_PIDS+=($!)
+    # The fake server: a script, so that its /proc/<pid>/comm is its own
+    # name. A renamed copy of sleep does not run where coreutils is one
+    # multi-call binary that picks the program from argv[0] (ubuntu-26.04).
+    # It waits in the read builtin on a fifo: no child process, which would
+    # carry the same name and be counted as one more server.
+    mkfifo "$T/spacegl_server.fifo"
+    printf '#!/bin/bash\nread -r -t 30 <> "$0.fifo"\n' > "$T/spacegl_server"
+    chmod +x "$T/spacegl_server"
+    "$T/spacegl_server" >/dev/null 2>&1 & FAKE_PIDS+=($!)
     sleep 0.2
     SPACEGL_DIAG_TERMINAL=here "$ROOT/spacegl-diag" --no-banner -x </dev/null >"$T/d2.out" 2>&1
     check "diag: the only server found, run here" has d2.out "STUB spacegl_diag [${FAKE_PIDS[0]}] [-x]"
     SPACEGL_DIAG_TERMINAL=here "$ROOT/spacegl-diag" --no-banner "${FAKE_PIDS[0]}" </dev/null >"$T/d3.out" 2>&1
     check "diag: an explicit server PID"     has d3.out "STUB spacegl_diag [${FAKE_PIDS[0]}]"
-    "$T/spacegl_server" 30 & FAKE_PIDS+=($!)
+    "$T/spacegl_server" >/dev/null 2>&1 & FAKE_PIDS+=($!)
     sleep 0.2
     "$ROOT/spacegl-diag" </dev/null >"$T/d4.out" 2>&1
     st=$?

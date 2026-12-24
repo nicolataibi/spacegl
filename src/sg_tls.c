@@ -90,11 +90,15 @@ static X509 *make_certificate(EVP_PKEY *key) {
          X509_gmtime_adj(X509_getm_notBefore(x), -86400L) &&
          X509_time_adj_ex(X509_getm_notAfter(x), 36500, 0, NULL) &&
          X509_set_pubkey(x, key);
-    X509_NAME *name = X509_get_subject_name(x);
+    /* a name of our own, copied into the certificate: since OpenSSL 4.0
+     * X509_get_subject_name() returns a const pointer, not to be edited */
+    X509_NAME *name = X509_NAME_new();
     ok = ok && name &&
          X509_NAME_add_entry_by_txt(name, "CN", MBSTRING_ASC, (const unsigned char *)"SpaceGL server", -1, -1, 0) &&
+         X509_set_subject_name(x, name) &&
          X509_set_issuer_name(x, name) &&
          X509_sign(x, key, NULL) > 0;   /* Ed25519: no separate digest */
+    X509_NAME_free(name);
     if (!ok) {
         X509_free(x);
         return NULL;
